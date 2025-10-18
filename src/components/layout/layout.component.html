@@ -1,0 +1,47 @@
+<div class="layout">
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <h2 class="sidebar-title">CambioSeguro</h2>
+    </div>
+    
+    <nav class="sidebar-nav">
+      @if (isAdmin()) {
+        <a class="nav-item" routerLink="/admin" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
+          <lucide-angular [img]="ShieldCheck" class="nav-icon"></lucide-angular>
+          <span>Admin Panel</span>
+        </a>
+      } @else {
+        <a class="nav-item" routerLink="/dashboard" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
+          <lucide-angular [img]="LayoutDashboard" class="nav-icon"></lucide-angular>
+          <span>Dashboard</span>
+        </a>
+        <a class="nav-item" routerLink="/nueva-solicitud" routerLinkActive="active">
+          <lucide-angular [img]="Plus" class="nav-icon"></lucide-angular>
+          <span>Nueva Solicitud</span>
+        </a>
+        <a class="nav-item" routerLink="/cuentas" routerLinkActive="active">
+          <lucide-angular [img]="CreditCard" class="nav-icon"></lucide-angular>
+          <span>Mis Cuentas</span>
+        </a>
+      }
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="user-info">
+        <lucide-angular [img]="UserIcon" class="user-icon"></lucide-angular>
+        <div class="user-details">
+          <span class="user-name">{{ currentUser()?.nombre }} {{ currentUser()?.apellido }}</span>
+          <span class="user-email">{{ currentUser()?.email }}</span>
+        </div>
+      </div>
+      <button class="btn-logout" (click)="logout()">
+        <lucide-angular [img]="LogOut" class="logout-icon"></lucide-angular>
+        Salir
+      </button>
+    </div>
+  </aside>
+
+  <main class="main-content">
+    <router-outlet></router-outlet>
+  </main>
+</div>

@@ -1,0 +1,90 @@
+<header class="page-header">
+  <div>
+    <h1 class="page-title">Panel de Administración</h1>
+    <p class="page-subtitle">Gestiona las solicitudes de cambio</p>
+  </div>
+</header>
+
+<div class="card">
+  <div class="table-container">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Fecha</th>
+          <th>Usuario</th>
+          <th>Operación</th>
+          <th>Monto Enviado</th>
+          <th>Monto Recibido</th>
+          <th>Comprobante</th>
+          <th>Estado</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (solicitud of solicitudes(); track solicitud.id) {
+          <tr [class.pendiente-row]="solicitud.estado === 'pendiente'">
+            <td>{{ solicitud.fechaSolicitud | date:'dd/MM/yy HH:mm' }}</td>
+            <td>{{ solicitud.userId | slice:5:12 }}</td>
+            <td>{{ solicitud.monedaOrigen }} → {{ solicitud.monedaDestino }}</td>
+            <td>{{ solicitud.montoOrigen | currency:solicitud.monedaOrigen:'symbol':'1.2-2' }}</td>
+            <td>{{ solicitud.montoDestino | currency:solicitud.monedaDestino:'symbol':'1.2-2' }}</td>
+            <td>
+              @if(solicitud.comprobante) {
+                <a href="#" class="comprobante-link">
+                  <lucide-angular [img]="FileText" class="icon-sm"></lucide-angular>
+                  Ver
+                </a>
+              } @else {
+                <span>N/A</span>
+              }
+            </td>
+            <td>
+              <span [class]="'estado-badge ' + getEstadoClass(solicitud.estado)">
+                {{ solicitud.estado }}
+              </span>
+            </td>
+            <td>
+              @if (solicitud.estado === 'pendiente') {
+                <div class="action-buttons">
+                  <button class="btn-approve" (click)="aprobarSolicitud(solicitud.id)">
+                    <lucide-angular [img]="Check" class="icon-sm"></lucide-angular>
+                  </button>
+                  <button class="btn-reject" (click)="openRechazoModal(solicitud)">
+                    <lucide-angular [img]="X" class="icon-sm"></lucide-angular>
+                  </button>
+                </div>
+              } @else {
+                -
+              }
+            </td>
+          </tr>
+        } @empty {
+          <tr>
+            <td colspan="8" class="empty-state">No hay solicitudes para mostrar.</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</div>
+
+@if (showRechazoModal()) {
+  <div class="modal-overlay" (click)="closeRechazoModal()">
+    <div class="modal-content" (click)="$event.stopPropagation()">
+      <h3 class="modal-title">Rechazar Solicitud</h3>
+      <p class="modal-text">
+        Por favor, ingresa el motivo del rechazo. Este comentario será visible para el usuario.
+      </p>
+      <textarea 
+        class="modal-textarea" 
+        placeholder="Ej: El comprobante no es legible."
+        [value]="comentarioRechazo()"
+        (input)="onRechazoInput($event)">
+      </textarea>
+      <div class="modal-actions">
+        <button class="btn-secondary" (click)="closeRechazoModal()">Cancelar</button>
+        <button class="btn-danger" (click)="confirmarRechazo()">Confirmar Rechazo</button>
+      </div>
+    </div>
+  </div>
+}

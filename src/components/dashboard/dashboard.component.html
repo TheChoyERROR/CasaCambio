@@ -1,0 +1,103 @@
+<header class="page-header">
+  <div>
+    <h1 class="page-title">¡Hola, {{ currentUser()?.nombre }}!</h1>
+    <p class="page-subtitle">Bienvenido a tu panel de control</p>
+  </div>
+</header>
+
+<div class="dashboard-grid">
+  <div class="card exchange-card">
+    <div class="card-header">
+      <lucide-angular [img]="TrendingUp" class="card-icon"></lucide-angular>
+      <h3 class="card-title">Tipo de Cambio Actual</h3>
+    </div>
+    <div class="exchange-rates">
+      <div class="rate-box">
+        <span class="rate-label">Compra</span>
+        <span class="rate-value">S/ {{ tipoCambio().compra.toFixed(3) }}</span>
+      </div>
+      <div class="rate-box">
+        <span class="rate-label">Venta</span>
+        <span class="rate-value">S/ {{ tipoCambio().venta.toFixed(3) }}</span>
+      </div>
+    </div>
+    <p class="exchange-update">Actualizado hace unos segundos</p>
+    <button class="btn-action" (click)="navigateTo('/nueva-solicitud')">
+      <lucide-angular [img]="Plus" class="btn-icon"></lucide-angular>
+      Nueva Operación
+    </button>
+  </div>
+
+  <div class="card stats-card">
+    <h3 class="card-title">Estadísticas de Operaciones</h3>
+    <div class="stats-grid">
+      <div class="stat-item">
+        <span class="stat-value">{{ solicitudes().length }}</span>
+        <span class="stat-label">Total</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-value">{{ solicitudesPendientes() }}</span>
+        <span class="stat-label">Pendientes</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-value">{{ totalEnviadoUSD() | number:'1.2-2' }}</span>
+        <span class="stat-label">USD Aprobados</span>
+      </div>
+       <div class="stat-item">
+        <span class="stat-value">{{ totalEnviadoPEN() | number:'1.2-2' }}</span>
+        <span class="stat-label">PEN Aprobados</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="card history-card">
+  <div class="card-header">
+    <lucide-angular [img]="History" class="card-icon"></lucide-angular>
+    <h3 class="card-title">Historial de Operaciones</h3>
+  </div>
+  
+  @if (solicitudes().length === 0) {
+    <div class="empty-state">
+      <p>No tienes operaciones registradas aún</p>
+      <button class="btn-primary" (click)="navigateTo('/nueva-solicitud')">
+        Crear primera operación
+      </button>
+    </div>
+  } @else {
+    <div class="table-container">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Fecha</th>
+            <th>Operación</th>
+            <th>Monto</th>
+            <th>T/C</th>
+            <th>Recibes</th>
+            <th>Estado</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (solicitud of solicitudes(); track solicitud.id) {
+            <tr>
+              <td>{{ solicitud.fechaSolicitud | date:'dd/MM/yyyy HH:mm' }}</td>
+              <td>
+                <span class="operation-badge">
+                  {{ solicitud.monedaOrigen }} → {{ solicitud.monedaDestino }}
+                </span>
+              </td>
+              <td class="amount">{{ solicitud.montoOrigen | currency:solicitud.monedaOrigen:'symbol':'1.2-2' }}</td>
+              <td>{{ solicitud.tipoCambio.toFixed(3) }}</td>
+              <td class="amount-receive">{{ solicitud.montoDestino | currency:solicitud.monedaDestino:'symbol':'1.2-2' }}</td>
+              <td>
+                <span [class]="'estado-badge ' + getEstadoClass(solicitud.estado)">
+                  {{ getEstadoText(solicitud.estado) }}
+                </span>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</div>

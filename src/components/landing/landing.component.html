@@ -1,0 +1,123 @@
+<div class="landing-page">
+  <header class="header">
+    <div class="container">
+      <div class="header-content">
+        <div class="logo">
+          <lucide-angular [img]="DollarSign" class="logo-icon"></lucide-angular>
+          <span class="logo-text">CambioSeguro</span>
+        </div>
+        <nav class="nav">
+          <a class="nav-link" (click)="navigateTo('/login')">Iniciar Sesión</a>
+          <button class="btn-primary" (click)="navigateTo('/register')">Registrarse</button>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <div class="hero-content">
+        <div class="hero-text">
+          <h1 class="hero-title">
+            Cambia tu dinero de forma <span class="highlight">segura y rápida</span>
+          </h1>
+          <p class="hero-description">
+            El mejor tipo de cambio del mercado. Operaciones 100% seguras y verificadas.
+          </p>
+          <div class="hero-actions">
+            <button class="btn-hero-primary" (click)="navigateTo('/register')">
+              Comenzar ahora
+            </button>
+            <button class="btn-hero-secondary" (click)="navigateTo('/login')">
+              Ya tengo cuenta
+            </button>
+          </div>
+        </div>
+        
+        <div class="exchange-card">
+          <div class="exchange-header">
+            <lucide-angular [img]="TrendingUp" class="exchange-icon"></lucide-angular>
+            <h3>Tipo de cambio actual</h3>
+          </div>
+          <div class="exchange-rates">
+            <div class="rate-item">
+              <span class="rate-label">Compra</span>
+              <span class="rate-value">S/ {{ tipoCambio().compra.toFixed(3) }}</span>
+            </div>
+            <div class="rate-divider"></div>
+            <div class="rate-item">
+              <span class="rate-label">Venta</span>
+              <span class="rate-value">S/ {{ tipoCambio().venta.toFixed(3) }}</span>
+            </div>
+          </div>
+          <p class="exchange-update">Actualizado hace unos segundos</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="features">
+    <div class="container">
+      <h2 class="section-title">¿Por qué elegirnos?</h2>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">
+            <lucide-angular [img]="Shield"></lucide-angular>
+          </div>
+          <h3 class="feature-title">100% Seguro</h3>
+          <p class="feature-description">
+            Todas las operaciones son verificadas manualmente por nuestro equipo
+          </p>
+        </div>
+        
+        <div class="feature-card">
+          <div class="feature-icon">
+            <lucide-angular [img]="Zap"></lucide-angular>
+          </div>
+          <h3 class="feature-title">Rápido y fácil</h3>
+          <p class="feature-description">
+            Procesos simples y rápidos. Aprobación en minutos
+          </p>
+        </div>
+        
+        <div class="feature-card">
+          <div class="feature-icon">
+            <lucide-angular [img]="TrendingUp"></lucide-angular>
+          </div>
+          <h3 class="feature-title">Mejor tipo de cambio</h3>
+          <p class="feature-description">
+            Los tipos de cambio más competitivos del mercado
+          </p>
+        </div>
+        
+        <div class="feature-card">
+          <div class="feature-icon">
+            <lucide-angular [img]="Users"></lucide-angular>
+          </div>
+          <h3 class="feature-title">Soporte 24/7</h3>
+          <p class="feature-description">
+            Equipo de atención disponible en todo momento
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta">
+    <div class="container">
+      <div class="cta-content">
+        <h2 class="cta-title">¿Listo para comenzar?</h2>
+        <p class="cta-description">Regístrate ahora y realiza tu primer cambio</p>
+        <button class="btn-cta" (click)="navigateTo('/register')">
+          Crear cuenta gratis
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; 2025 CambioSeguro. Todos los derechos reservados.</p>
+    </div>
+  </footer>
+</div>

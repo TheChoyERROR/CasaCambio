@@ -1,0 +1,155 @@
+<div class="auth-page">
+  <div class="auth-container">
+    <div class="auth-card">
+      <div class="auth-header">
+        <div class="logo">
+          <lucide-angular [img]="DollarSign" class="logo-icon"></lucide-angular>
+          <span class="logo-text">CambioSeguro</span>
+        </div>
+        <h1 class="auth-title">Crear Cuenta</h1>
+        <p class="auth-subtitle">Regístrate para comenzar a cambiar</p>
+      </div>
+
+      @if (successMessage()) {
+        <div class="alert-success">
+          <lucide-angular [img]="CheckCircle" class="alert-icon"></lucide-angular>
+          <span>¡Registro exitoso! Redirigiendo...</span>
+        </div>
+      }
+
+      @if (errorMessage()) {
+        <div class="alert-error">
+          <lucide-angular [img]="AlertCircle" class="alert-icon"></lucide-angular>
+          <span>{{ errorMessage() }}</span>
+        </div>
+      }
+
+      <form [formGroup]="registerForm" (ngSubmit)="onSubmit()" class="auth-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Nombre</label>
+            <div class="input-wrapper">
+              <lucide-angular [img]="User" class="input-icon"></lucide-angular>
+              <input 
+                type="text" 
+                formControlName="nombre" 
+                class="form-input"
+                placeholder="Juan"
+              />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Apellido</label>
+            <div class="input-wrapper">
+              <lucide-angular [img]="User" class="input-icon"></lucide-angular>
+              <input 
+                type="text" 
+                formControlName="apellido" 
+                class="form-input"
+                placeholder="Pérez"
+              />
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Correo electrónico</label>
+          <div class="input-wrapper">
+            <lucide-angular [img]="Mail" class="input-icon"></lucide-angular>
+            <input 
+              type="email" 
+              formControlName="email" 
+              class="form-input"
+              placeholder="tu@email.com"
+            />
+          </div>
+          @if (registerForm.get('email')?.touched && registerForm.get('email')?.hasError('email')) {
+            <span class="form-error">Correo inválido</span>
+          }
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Teléfono</label>
+          <div class="input-wrapper">
+            <lucide-angular [img]="Phone" class="input-icon"></lucide-angular>
+            <input 
+              type="tel" 
+              formControlName="telefono" 
+              class="form-input"
+              placeholder="999999999"
+            />
+          </div>
+          @if (registerForm.get('telefono')?.touched && registerForm.get('telefono')?.hasError('pattern')) {
+            <span class="form-error">Debe tener 9 dígitos</span>
+          }
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Tipo de documento</label>
+            <select formControlName="tipoDocumento" class="form-select">
+              <option value="DNI">DNI</option>
+              <option value="CE">Carnet de Extranjería</option>
+              <option value="Pasaporte">Pasaporte</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">N° Documento</label>
+            <div class="input-wrapper">
+              <lucide-angular [img]="CreditCard" class="input-icon"></lucide-angular>
+              <input 
+                type="text" 
+                formControlName="numeroDocumento" 
+                class="form-input"
+                placeholder="12345678"
+              />
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Contraseña</label>
+          <div class="input-wrapper">
+            <lucide-angular [img]="Lock" class="input-icon"></lucide-angular>
+            <input 
+              type="password" 
+              formControlName="password" 
+              class="form-input"
+              placeholder="••••••••"
+            />
+          </div>
+          @if (registerForm.get('password')?.touched && registerForm.get('password')?.hasError('minlength')) {
+            <span class="form-error">Mínimo 6 caracteres</span>
+          }
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Confirmar contraseña</label>
+          <div class="input-wrapper">
+            <lucide-angular [img]="Lock" class="input-icon"></lucide-angular>
+            <input 
+              type="password" 
+              formControlName="confirmPassword" 
+              class="form-input"
+              placeholder="••••••••"
+            />
+          </div>
+        </div>
+
+        <button type="submit" class="btn-submit" [disabled]="registerForm.invalid">
+          Crear Cuenta
+        </button>
+      </form>
+
+      <div class="auth-footer">
+        <p class="footer-text">
+          ¿Ya tienes cuenta? 
+          <a class="footer-link" (click)="navigateTo('/login')">Inicia sesión</a>
+        </p>
+        <a class="footer-link" (click)="navigateTo('/')">Volver al inicio</a>
+      </div>
+    </div>
+  </div>
+</div>

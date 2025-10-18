@@ -1,0 +1,99 @@
+<header class="page-header">
+  <div>
+    <h1 class="page-title">Gestión de Cuentas Bancarias</h1>
+    <p class="page-subtitle">Administra las cuentas donde recibirás tu dinero.</p>
+  </div>
+  <button class="btn-primary" (click)="toggleForm(true)">
+    <lucide-angular [img]="Plus" class="btn-icon"></lucide-angular>
+    Agregar Cuenta
+  </button>
+</header>
+
+@if (showForm()) {
+  <div class="form-container card">
+    <h2 class="form-title">{{ isEditing() ? 'Editar' : 'Agregar' }} Cuenta Bancaria</h2>
+    <form [formGroup]="cuentaForm" (ngSubmit)="onSubmit()">
+      <div class="form-grid">
+        <div class="form-group">
+          <label>Banco</label>
+          <input type="text" formControlName="banco" placeholder="Ej: BCP">
+        </div>
+        <div class="form-group">
+          <label>Moneda</label>
+          <select formControlName="moneda">
+            <option value="PEN">Soles (PEN)</option>
+            <option value="USD">Dólares (USD)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Tipo de Cuenta</label>
+          <select formControlName="tipoCuenta">
+            <option value="Ahorro">Ahorro</option>
+            <option value="Corriente">Corriente</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Número de Cuenta</label>
+          <input type="text" formControlName="numeroCuenta" placeholder="191...">
+        </div>
+        <div class="form-group full-width">
+          <label>CCI (Cuenta Corriente Interbancaria)</label>
+          <input type="text" formControlName="cci" placeholder="002191...">
+        </div>
+        <div class="form-group full-width">
+          <label class="checkbox-label">
+            <input type="checkbox" formControlName="esPrincipal">
+            Marcar como cuenta principal
+          </label>
+        </div>
+      </div>
+      <div class="form-actions">
+        <button type="button" class="btn-secondary" (click)="toggleForm(false)">Cancelar</button>
+        <button type="submit" class="btn-primary" [disabled]="cuentaForm.invalid">
+          {{ isEditing() ? 'Actualizar' : 'Guardar' }} Cuenta
+        </button>
+      </div>
+    </form>
+  </div>
+}
+
+<div class="cuentas-grid">
+  @for (cuenta of cuentas(); track cuenta.id) {
+    <div class="cuenta-card card">
+      <div class="card-header">
+        <div class="bank-info">
+          <lucide-angular [img]="Landmark" class="bank-icon"></lucide-angular>
+          <div>
+            <h3 class="bank-name">{{ cuenta.banco }}</h3>
+            <span class="bank-currency">{{ cuenta.moneda }}</span>
+          </div>
+        </div>
+        @if (cuenta.esPrincipal) {
+          <div class="principal-badge">
+            <lucide-angular [img]="Star" class="star-icon"></lucide-angular>
+            Principal
+          </div>
+        }
+      </div>
+      <div class="card-body">
+        <p><strong>Titular:</strong> {{ cuenta.titular }}</p>
+        <p><strong>N° Cuenta:</strong> {{ cuenta.numeroCuenta }}</p>
+        <p><strong>CCI:</strong> {{ cuenta.cci }}</p>
+        <p><strong>Tipo:</strong> {{ cuenta.tipoCuenta }}</p>
+      </div>
+      <div class="card-actions">
+        <button class="btn-icon-action" (click)="editCuenta(cuenta)">
+          <lucide-angular [img]="Edit"></lucide-angular>
+        </button>
+        <button class="btn-icon-action btn-danger" (click)="deleteCuenta(cuenta.id)">
+          <lucide-angular [img]="Trash2"></lucide-angular>
+        </button>
+      </div>
+    </div>
+  } @empty {
+    <div class="empty-state card">
+      <p>Aún no has agregado ninguna cuenta bancaria.</p>
+      <button class="btn-primary" (click)="toggleForm(true)">Agregar mi primera cuenta</button>
+    </div>
+  }
+</div>

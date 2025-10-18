@@ -1,0 +1,147 @@
+<header class="page-header">
+  <h1 class="page-title">Nueva Operación</h1>
+  <p class="page-subtitle">Completa los datos para realizar tu cambio de divisas.</p>
+</header>
+
+@if (success()) {
+  <div class="success-message card">
+    <lucide-angular [img]="CheckCircle" class="success-icon"></lucide-angular>
+    <h2>¡Operación registrada con éxito!</h2>
+    <p>Tu solicitud está siendo procesada. Serás notificado cuando sea aprobada.</p>
+    <p>Redirigiendo al dashboard...</p>
+  </div>
+} @else {
+  <form [formGroup]="solicitudForm" (ngSubmit)="onSubmit()">
+    <div class="operation-grid">
+      <div class="form-section card">
+        <div class="form-row">
+          <div class="form-group amount-group">
+            <label>Envías</label>
+            <div class="input-with-select">
+              <input type="number" formControlName="montoEnviar">
+              <select formControlName="monedaEnviar">
+                <option value="USD">USD</option>
+                <option value="PEN">PEN</option>
+              </select>
+            </div>
+          </div>
+          
+          <div class="swap-icon">
+            <lucide-angular [img]="ArrowRightLeft"></lucide-angular>
+          </div>
+          
+          <div class="form-group amount-group">
+            <label>Recibes</label>
+            <div class="input-with-select">
+              <input type="number" formControlName="montoRecibir" readonly>
+              <select formControlName="monedaRecibir" readonly>
+                <option value="PEN">PEN</option>
+                <option value="USD">USD</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="exchange-rate-info">
+          Tipo de cambio venta: <strong>S/ {{ tipoCambio().venta.toFixed(3) }}</strong>
+        </div>
+
+        <div class="form-group">
+          <label>Desde que cuenta nos transfieres</label>
+          <select formControlName="cuentaOrigenId">
+            <option value="" disabled>Selecciona una cuenta</option>
+            @if (solicitudForm.get('monedaEnviar')?.value === 'USD') {
+              @for (cuenta of cuentasUSD(); track cuenta.id) {
+                <option [value]="cuenta.id">{{ cuenta.banco }} - ****{{ cuenta.numeroCuenta.slice(-4) }}</option>
+              }
+            } @else {
+              @for (cuenta of cuentasPEN(); track cuenta.id) {
+                <option [value]="cuenta.id">{{ cuenta.banco }} - ****{{ cuenta.numeroCuenta.slice(-4) }}</option>
+              }
+            }
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>En que cuenta recibes el dinero</label>
+          <select formControlName="cuentaDestinoId">
+            <option value="" disabled>Selecciona una cuenta</option>
+            @if (solicitudForm.get('monedaRecibir')?.value === 'USD') {
+              @for (cuenta of cuentasUSD(); track cuenta.id) {
+                <option [value]="cuenta.id">{{ cuenta.banco }} - ****{{ cuenta.numeroCuenta.slice(-4) }}</option>
+              }
+            } @else {
+              @for (cuenta of cuentasPEN(); track cuenta.id) {
+                <option [value]="cuenta.id">{{ cuenta.banco }} - ****{{ cuenta.numeroCuenta.slice(-4) }}</option>
+              }
+            }
+          </select>
+          <a class="add-account-link" (click)="navigateTo('/cuentas')">Agregar nueva cuenta</a>
+        </div>
+
+        <div class="form-group">
+          <label>Adjunta el comprobante de tu operación</label>
+          <div class="upload-area" (click)="fileInput.click()">
+            <input type="file" #fileInput (change)="onFileSelected($event)" hidden>
+            @if (fileName()) {
+              <div class="file-selected">
+                <lucide-angular [img]="CheckCircle" class="check-icon"></lucide-angular>
+                <span>{{ fileName() }}</span>
+              </div>
+            } @else {
+              <div class="upload-placeholder">
+                <lucide-angular [img]="UploadCloud" class="upload-icon"></lucide-angular>
+                <span>Haz clic para subir tu archivo</span>
+              </div>
+            }
+          </div>
+        </div>
+      </div>
+
+      <div class="summary-section card">
+        <h3 class="summary-title">Resumen de tu operación</h3>
+        <ol class="steps-list">
+          <li class="step">
+            <div class="step-number">1</div>
+            <div class="step-content">
+              <h4>Transfiere desde tu banco</h4>
+              <p>
+                Transfiere 
+                <strong>{{ solicitudForm.get('montoEnviar')?.value | currency:solicitudForm.get('monedaEnviar')?.value:'symbol':'1.2-2' }}</strong> 
+                a la siguiente cuenta de CambioSeguro:
+              </p>
+              <div class="company-account">
+                <p><strong>Banco:</strong> BCP</p>
+                <p><strong>N° de cuenta:</strong> 191-12345678-0-99</p>
+                <p><strong>CCI:</strong> 00219100123456780099</p>
+                <p><strong>RUC:</strong> 20123456789</p>
+                <p><strong>Razón Social:</strong> CAMBIOSEGURO S.A.C.</p>
+              </div>
+            </div>
+          </li>
+          <li class="step">
+            <div class="step-number">2</div>
+            <div class="step-content">
+              <h4>Sube tu comprobante</h4>
+              <p>Asegúrate de subir el comprobante en el formulario para verificar tu operación.</p>
+            </div>
+          </li>
+          <li class="step">
+            <div class="step-number">3</div>
+            <div class="step-content">
+              <h4>Recibe tu dinero</h4>
+              <p>
+                Recibirás 
+                <strong>{{ solicitudForm.get('montoRecibir')?.value | currency:solicitudForm.get('monedaRecibir')?.value:'symbol':'1.2-2' }}</strong> 
+                en la cuenta que seleccionaste.
+              </p>
+            </div>
+          </li>
+        </ol>
+        <button type="submit" class="btn-submit" [disabled]="solicitudForm.invalid">
+          Crear Operación
+        </button>
+      </div>
+    </div>
+  </form>
+}
